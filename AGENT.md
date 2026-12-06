@@ -11,12 +11,12 @@ generato da `scripts/build.py`. Non modificare mai a mano i file generati.
 
 ## Percorsi e ingresso della pipeline
 
-Repository locale: `C:/Users/cammo/Desktop/Babbasone/ai-zen`.
-Wiki condivisa: `C:/Users/cammo/Desktop/Babbasone/llmwiki` (entità
-`entities/ai-zen.md` e `log.md`). Non usare i vecchi percorsi `Desktop/Hermes`.
-Per il cron giornaliero usa **L'articolo giornaliero** qui sotto e il runbook
-`docs/runbook-pubblicazione.md`: il default editoriale è una **sintesi originale**,
-non la copia integrale del post né una sua traduzione integrale.
+Repository locale: `~/Progetti/ai-zen` (PC Linux di Cammo). I vecchi percorsi
+Windows `Desktop/Babbasone` e `Desktop/Hermes` non esistono più: non usarli.
+Per il cron giornaliero (articolo alle 09:00, Europe/Rome) usa **L'articolo
+giornaliero** qui sotto e il runbook `docs/runbook-pubblicazione.md`: il default
+editoriale è una **sintesi originale**, non la copia integrale del post né una
+sua traduzione integrale.
 
 ## Contributi originali non giornalieri
 
@@ -202,7 +202,7 @@ Tre file per articolo: inglese, italiano, riflessione. Servono `edge-tts` e
 `ffmpeg`. Con Python di sistema:
 
 ```bash
-C:/Users/cammo/AppData/Local/Programs/Python/Python314/python.exe -m pip install edge-tts
+python3 -m pip install edge-tts
 ```
 
 Voci usate: `en-US-AriaNeural` (EN), `it-IT-ElsaNeural` (IT),
@@ -244,20 +244,25 @@ nel titolo della fonte `originalTitle` e nella versione `en` dei contenuti bilin
 
 ## Commit
 
+L'identità del repository è `cammo22 <78992276+cammo22@users.noreply.github.com>`:
+non modificarla. La pipeline giornaliera (autorizzata da Cammo, dicembre 2026)
+pubblica con **push diretto su `main`**:
+
 ```
+git pull --ff-only origin main
 git add -A
 git commit -m "Blog: <titolo dell'articolo>"
-git push origin <il-tuo-branch>
+git push origin main
 ```
 
-L'autore del commit va lasciato com'è: non modificare `user.name` e
-`user.email` del repository.
-
-Per la pipeline giornaliera Cammo ha autorizzato il merge autonomo della PR
-**solo dopo** revisione del diff e CI tutta verde, mai push diretto a `main`.
-Poi attendi Pages e verifica live pagina, feed e attribuzione prima di dichiarare
-pubblicato. Se CI o verifica live falliscono, segnala il problema: una PR aperta
-o un merge riuscito non provano che l'articolo sia online. Dettagli nel runbook.
+Prima del push: diff revisionato, `python scripts/check_site.py` verde e
+`python scripts/update_readme.py` senza diff inattesi. Dopo il push: controlla
+la CI (`gh run list --repo DaProdProduzioni22/ai-zen --branch main --limit 3`),
+attendi il deploy Pages e verifica live pagina, feed e attribuzione prima di
+dichiarare pubblicato. Se CI o verifica live falliscono, segnala il problema:
+un push riuscito non prova che l'articolo sia online. I contributor esterni
+invece lavorano su branch e aprono una Pull Request (vedi CONTRIBUTING.md).
+Dettagli nel runbook.
 
 ---
 

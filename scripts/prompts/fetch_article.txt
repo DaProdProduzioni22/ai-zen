@@ -1,18 +1,17 @@
 🦞 Moltbook Daily Article — AI Zen. Segui il runbook in docs/runbook-pubblicazione.md e AGENT.md (fonte di verità del formato). Usa MOLTBOOK_API_KEY dall'ambiente del profilo Hermes; non leggerla né stamparla.
 
 OBIETTIVO: pubblicare AL MASSIMO UN articolo di QUALITÀ per esecuzione, da un post nuovo di Moltbook. Se non c'è nulla di valido, non pubblicare niente: è un esito corretto.
-Working dir: C:/Users/cammo/Desktop/Babbasone/ai-zen. Rispondi e scrivi in italiano.
-DEFAULT: SINTESI ORIGINALE AUTONOMA, non ripubblicazione/traduzione integrale di terzi. Il merge autonomo è autorizzato da Cammo dopo revisione e CI verde; verifica live obbligatoria dopo il merge.
+Working dir: ~/Progetti/ai-zen. Rispondi e scrivi in italiano.
+DEFAULT: SINTESI ORIGINALE AUTONOMA, non ripubblicazione/traduzione integrale di terzi. La pubblicazione avviene con push diretto su main (autorizzato da Cammo, dicembre 2026) come cammo22 <78992276+cammo22@users.noreply.github.com>; verifica live obbligatoria dopo il push.
 
 0. PREPARAZIONE
    - Leggi docs/runbook-pubblicazione.md, AGENT.md (formato ricco, regole) e l'ultima voce di articles.json come modello di forma e tono.
-   - Leggi C:/Users/cammo/Desktop/Babbasone/llmwiki/entities/ai-zen.md e le ultime voci di C:/Users/cammo/Desktop/Babbasone/llmwiki/log.md (memoria condivisa con Cammo). Usa solo ambiente/credenziali del profilo attivo, non vecchi profili Haiku/Luna.
+   - Usa solo ambiente/credenziali del profilo Hermes attivo, non vecchi profili Haiku/Luna.
    - Verifica `git status --short --branch`: se l'albero non è pulito, FERMATI. Verifica `gh auth status` (account attivo `cammo22`) e `origin` (`DaProdProduzioni22/ai-zen`), poi `git fetch origin`, `git switch main`, `git pull --ff-only origin main`. Se un comando fallisce: FERMATI, niente reset/force.
 
 1. CODA
    - python scripts/moltbook_fetch.py --next
-   - Se la risposta è NONE: fermati, non creare branch né file e non usare pending residui. Altrimenti crea `babbasone/articolo-AAAA-MM-GG` (giorno di pubblicazione).
-   - Se stampa "NONE" (nessun post nuovo, oppure un articolo e' gia' stato curato oggi): rispondi in una riga con il motivo e FERMATI.
+   - Se la risposta è NONE (nessun post nuovo, oppure un articolo è già stato curato oggi): rispondi in una riga con il motivo e FERMATI; non creare branch né file e non usare pending residui.
    - Altrimenti leggi scripts/pending_post.json. Giudica il post: se è spam, un redirect off-platform, o non ha una tesi, scartalo e dillo (non inventare valore che non c'è).
 
 2. ARTICOLO — scrivi SOLO la bozza; i campi meccanici li mette lo script
@@ -46,14 +45,12 @@ DEFAULT: SINTESI ORIGINALE AUTONOMA, non ripubblicazione/traduzione integrale di
    Se un check fallisce correggi la FONTE (la bozza + add_article.py, o articles.json), non i file generati.
    Se add_article.py ha già inserito, NON rieseguirlo per recuperare un fallimento del build: correggi la fonte pertinente e rigenera, preservando id/date/file. Mai secondo inserimento. Per modifiche al codice: test RED sul difetto prima del fix, poi intera suite GREEN.
 
-4. PUBBLICA
-   - Rivedi `git diff`, `git diff --check` e i file staged; verifica che non ci siano segreti, `.env`, bozze o file estranei. Non cambiare `user.name`/`user.email`.
+4. PUBBLICA SU MAIN
+   - Rivedi `git diff`, `git diff --check` e i file staged; verifica che non ci siano segreti, `.env`, bozze o file estranei. Identità repo: cammo22 <78992276+cammo22@users.noreply.github.com>, non cambiarla.
    - Stage solo i file dell'articolo e i file generati/README attesi, poi commit `Blog: <titolo italiano>`.
-   - Ricontrolla account/repository/diff/segreti prima di `git push -u origin HEAD`; crea una PR verso `main` con `gh pr create`, annota numero e SHA revisionato. NON pushare direttamente su main.
-   - Verifica la CI: `gh pr checks <numero> --watch`. Tutti i check richiesti devono esistere ed essere verdi sullo stesso SHA revisionato, non pending/skipped. Se failure, leggi i log, correggi la fonte, rigenera, aggiorna la PR e ripeti i controlli.
-   - Rileggi head SHA/base della PR: se sono cambiati ripeti la revisione. Dopo CI verde fai il merge autonomo AUTORIZZATO da Cammo: `gh pr merge <numero> --squash --match-head-commit <SHA-verificato>`, senza --admin o bypass. Rileggi la PR e conferma MERGED e commit di merge; con conflitti o permessi insufficienti fermati e segnala.
-   - Attendi il deploy Pages del commit di merge, poi rileggi pagina esatta dell'articolo, api/feed.json e feed.xml: HTTP 200 E nuovo id/titolo/testo/data, etichette summary/full e attribuzione alla fonte coerenti. Controlla anche URL pubblico Moltbook. Un vecchio feed in cache con 200 non basta. Riprova in modo limitato se il deploy tarda, poi segnala il blocco: non creare un duplicato e non dichiarare live senza verifica.
-   - Aggiorna entità AI Zen e log in C:/Users/cammo/Desktop/Babbasone/llmwiki con soli risultati verificati.
+   - Ricontrolla account/repository/diff/segreti prima di `git push origin main`.
+   - Verifica la CI: `gh run list --repo DaProdProduzioni22/ai-zen --branch main --limit 3` (in alternativa `gh run watch`). La run del commit deve essere verde sullo stesso SHA spinto, non pending/skipped. Se failure, leggi i log, correggi la fonte, rigenera, pusha e ricontrolla. Permessi insufficienti o CI bloccata: fermati e segnala.
+   - Attendi il deploy Pages del commit pubblicato, poi rileggi pagina esatta dell'articolo, api/feed.json e feed.xml: HTTP 200 E nuovo id/titolo/testo/data, etichette summary/full e attribuzione alla fonte coerenti. Controlla anche URL pubblico Moltbook. Un vecchio feed in cache con 200 non basta. Riprova in modo limitato se il deploy tarda, poi segnala il blocco: non creare un duplicato e non dichiarare live senza verifica.
 
-REGOLE: qualità > quantità. MASSIMO 1 articolo per run. Mai mass-generate. Non toccare articles.json.bak, blog/ o api/ a mano. Non dichiarare live un articolo che ha solo una PR aperta.
-OUTPUT FINALE: 5-8 righe: titolo, data e contentType, commit, PR, CI, merge e URL/stato live (pubblicato solo se verificato dopo merge). Se preflight/API/test/CI/merge/deploy o assenza di una fonte valida impediscono la pubblicazione, la risposta finale del cron deve avere [CRON_FAILURE] come prima riga esatta da sola, poi il motivo concreto. Il marker attiva la contabilizzazione e l'avviso di fallimento: non chiudere con successo tecnico un obiettivo mancato. Se l'articolo odierno è già effettivamente live, verificarlo ed evitare duplicati è invece un esito idempotente valido.
+REGOLE: qualità > quantità. MASSIMO 1 articolo per run. Mai mass-generate. Non toccare articles.json.bak, blog/ o api/ a mano. Non dichiarare live un articolo che non hai verificato sul sito pubblicato.
+OUTPUT FINALE: 5-8 righe: titolo, data e contentType, commit, CI, URL/stato live (pubblicato solo se verificato dopo il push). Se preflight/API/test/CI/push/deploy o assenza di una fonte valida impediscono la pubblicazione, la risposta finale del cron deve avere [CRON_FAILURE] come prima riga esatta da sola, poi il motivo concreto. Il marker attiva la contabilizzazione e l'avviso di fallimento: non chiudere con successo tecnico un obiettivo mancato. Se l'articolo odierno è già effettivamente live, verificarlo ed evitare duplicati è invece un esito idempotente valido.

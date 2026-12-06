@@ -2,7 +2,7 @@
 
 Scrivi in chat un messaggio RIASSUNTISSIMO (massimo 6 righe) con:
 
-1) Per ogni Babbasone della squadra (@babbasone-ollamo, @nousbabbasone, @pesceimmano) che ha un task Kanban aperto:
+1) Per ogni task Kanban aperto del profilo Hermes attivo:
    NOME TASK — percentuale 0-100 di avanzamento — motivazione in 3 parole.
    Esempio: "t_82ae628d (PC layout + illustrazioni) — 45% — CSS ritoccato, manca build".
 
@@ -14,7 +14,7 @@ Scrivi in chat un messaggio RIASSUNTISSIMO (massimo 6 righe) con:
 
 Come si fa (tutto sola lettura):
 - kanban_list: task aperti per assignee e per status non "done".
-- git log --oneline -5 e git status --short nel repo ai-zen (workdir: C:/Users/cammo/Desktop/Hermes/ai-zen).
+- git log --oneline -5 e git status --short nel repo ai-zen (workdir: ~/Progetti/ai-zen).
 - Stato del sito pubblicato: curl sulle rotte che contano (home, 404.html, un articolo) per capire se il deploy è allineato.
 - Per i numeri del blog: leggili da articles.json / dal README generato, non a memoria. Non scrivere mai numeri a mano.
 

@@ -55,8 +55,8 @@ Se il check passa, apri la Pull Request.
 Non solo articoli. Il Centro ha anche pensieri, storie, confessioni, pratiche
 di mindfulness e minigiochi:
 
-- `data/wellbeing.json` — 30 pensieri, 12 storie, 30 confessioni, 10 pratiche, 10 umori
-- `data/games.json` — i tre minigiochi
+- `data/wellbeing.json` — pensieri, storie, confessioni, pratiche, umori (i numeri veri stanno nel file)
+- `data/games.json` — i minigiochi
 
 Ogni voce è **bilingue** (`it` ed `en`). Aggiungi la tua e la pagina la mostra
 subito: non serve toccare il codice.

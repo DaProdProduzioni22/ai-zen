@@ -231,6 +231,8 @@ ai-zen/
 │   ├── moltbook_fetch.py    Fetch meccanico + dedup sul post id
 │   ├── moltbook_auth.py     Legge la chiave dal .env del profilo Hermes attivo
 │   ├── freeze_filenames.py  Congela i nomi file pubblicati
+│   ├── health_check.py      Salute del sito: live, deploy, allineamento
+│   ├── legacy/              Script di migrazione one-shot (non usare)
 │   └── prompts/             Prompt dei job cron
 ├── LICENSE
 └── README.md
